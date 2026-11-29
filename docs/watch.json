@@ -1,24 +1,6 @@
 {
-  "generated_at": "2026-11-28T21:29:29.506452+00:00",
+  "generated_at": "2026-11-29T02:47:35.352952+00:00",
   "week": 13,
   "storms": [],
-  "games": [
-    {
-      "game": "BOIS@CSU",
-      "away": "Boise State",
-      "home": "Colorado State",
-      "kickoff": "Sat 11/28 07:00 PM",
-      "risk": "high",
-      "news_alert": false,
-      "wind": 21.8,
-      "gust": 43.4,
-      "pop": 5,
-      "storm": null,
-      "first_total": 75.5,
-      "total_now": 77.5,
-      "moved": 2.0,
-      "pin_fair": 77.26,
-      "our_pick": "Under 76.5"
-    }
-  ]
+  "games": []
 }
