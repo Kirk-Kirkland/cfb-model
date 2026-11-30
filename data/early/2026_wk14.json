@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "season": 2026,
+    "week": 14,
+    "kind": "early5",
+    "posted_at": "2026-11-30T06:41:05.356820+00:00"
+  },
+  "picks": [
+    {
+      "rank": 1,
+      "game": "IU@UCLA",
+      "kickoff": "Sat 12/05 09:00 PM",
+      "bet": "Over 38.5",
+      "edge": 9.65,
+      "tier": "1",
+      "bet_only_if": "at or below 44.0",
+      "pin_fair": 39.33,
+      "market": {
+        "gap": 0.83,
+        "sharp_agrees": true,
+        "sharp_disagrees": false
+      },
+      "best_us": 38.5,
+      "gs_flag": false,
+      "trend": -3.71,
+      "trend_read": "agrees"
+    },
+    {
+      "rank": 2,
+      "game": "UNT@UTSA",
+      "kickoff": "Sat 12/05 09:00 PM",
+      "bet": "Over 53.5",
+      "edge": 7.72,
+      "tier": "1",
+      "bet_only_if": "at or below 57.0",
+      "pin_fair": 53.09,
+      "market": {
+        "gap": -0.41,
+        "sharp_agrees": false,
+        "sharp_disagrees": false
+      },
+      "best_us": 53.0,
+      "gs_flag": false,
+      "trend": 3.08,
+      "trend_read": "fights"
+    },
+    {
+      "rank": 3,
+      "game": "TEX@UGA",
+      "kickoff": "Sat 12/05 05:00 PM",
+      "bet": "Over 44.5",
+      "edge": 7.04,
+      "tier": "1",
+      "bet_only_if": "at or below 47.5",
+      "pin_fair": 44.5,
+      "market": {
+        "gap": 0.0,
+        "sharp_agrees": false,
+        "sharp_disagrees": false
+      },
+      "best_us": 44.5,
+      "gs_flag": false,
+      "trend": -0.54,
+      "trend_read": null
+    },
+    {
+      "rank": 4,
+      "game": "TTU@UTAH",
+      "kickoff": "Fri 12/04 09:00 PM",
+      "bet": "Under 61.5",
+      "edge": -4.07,
+      "tier": "1",
+      "bet_only_if": "at or above 61.5",
+      "pin_fair": 61.59,
+      "market": {
+        "gap": 0.09,
+        "sharp_agrees": false,
+        "sharp_disagrees": false
+      },
+      "best_us": 61.5,
+      "gs_flag": true,
+      "trend": 4.46,
+      "trend_read": "agrees"
+    }
+  ],
+  "games": [
+    {
+      "matchup": "TTU@UTAH",
+      "game_id": 401869533,
+      "kickoff_iso": "2026-12-05T01:00:00.000Z",
+      "away": "Texas Tech",
+      "home": "Utah"
+    },
+    {
+      "matchup": "TEX@UGA",
+      "game_id": 401869545,
+      "kickoff_iso": "2026-12-05T21:00:00.000Z",
+      "away": "Texas",
+      "home": "Georgia"
+    },
+    {
+      "matchup": "IU@UCLA",
+      "game_id": 401869534,
+      "kickoff_iso": "2026-12-06T01:00:00.000Z",
+      "away": "Indiana",
+      "home": "UCLA"
+    },
+    {
+      "matchup": "UNT@UTSA",
+      "game_id": 401869532,
+      "kickoff_iso": "2026-12-06T01:00:00.000Z",
+      "away": "North Texas",
+      "home": "UTSA"
+    }
+  ]
+}
