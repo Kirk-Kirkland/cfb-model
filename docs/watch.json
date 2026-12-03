@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T12:52:36.284555+00:00",
+  "generated_at": "2026-12-03T16:59:15.049295+00:00",
   "week": 14,
   "storms": [],
   "games": [
@@ -10,14 +10,14 @@
       "kickoff": "Fri 12/04 09:00 PM",
       "risk": "watch",
       "news_alert": false,
-      "wind": 14.9,
-      "gust": 27.7,
-      "pop": 4,
+      "wind": 14.0,
+      "gust": 28.2,
+      "pop": 12,
       "storm": null,
       "first_total": 57.5,
       "total_now": 57.5,
       "moved": 0.0,
-      "pin_fair": 58.16,
+      "pin_fair": 57.67,
       "our_pick": null
     }
   ]
