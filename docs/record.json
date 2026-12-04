@@ -1,7 +1,7 @@
 {
   "meta": {
     "season": 2026,
-    "generated_at": "2026-12-01T00:00:25.971199+00:00",
+    "generated_at": "2026-12-04T08:14:47.631270+00:00",
     "weeks": [
       3,
       4,
@@ -537,8 +537,8 @@
         "actual_total": null,
         "close_total": null,
         "clv": null,
-        "pin_close": 53.9,
-        "clv_pin": 0.4
+        "pin_close": 57.09,
+        "clv_pin": 3.6
       },
       {
         "week": 14,
@@ -550,8 +550,8 @@
         "actual_total": null,
         "close_total": null,
         "clv": null,
-        "pin_close": 44.5,
-        "clv_pin": 0.0
+        "pin_close": 43.74,
+        "clv_pin": -0.8
       },
       {
         "week": 14,
@@ -563,8 +563,8 @@
         "actual_total": null,
         "close_total": null,
         "clv": null,
-        "pin_close": 61.59,
-        "clv_pin": -0.1
+        "pin_close": 61.06,
+        "clv_pin": 0.4
       },
       {
         "week": 6,
@@ -6748,7 +6748,7 @@
     },
     {
       "week": 14,
-      "game": "IU@UCLA",
+      "game": "UCLA@IU",
       "bet": "Over 38.5",
       "edge": 9.65,
       "top3": 1,
@@ -6759,11 +6759,11 @@
       "published": true,
       "close_total": null,
       "clv": null,
-      "first_line": 39.5,
-      "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
+      "first_line": 38.5,
+      "first_seen_at": "2026-12-04T08:14:00.318447+00:00",
       "clv_first": null,
       "pin_close": 37.83,
-      "clv_pin": -1.7,
+      "clv_pin": -0.7,
       "gs_flag": false,
       "garbage_share": 0.1787,
       "trend": -3.71,
@@ -6772,8 +6772,8 @@
     {
       "week": 14,
       "game": "TEX@UGA",
-      "bet": "Over 44.5",
-      "edge": 7.04,
+      "bet": "Over 43.5",
+      "edge": 7.82,
       "top3": 2,
       "top5": 2,
       "result": null,
@@ -6785,8 +6785,8 @@
       "first_line": 44.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
       "clv_first": null,
-      "pin_close": 44.5,
-      "clv_pin": 0.0,
+      "pin_close": 43.74,
+      "clv_pin": -0.8,
       "gs_flag": false,
       "garbage_share": 0.2723,
       "trend": -0.54,
@@ -6795,8 +6795,8 @@
     {
       "week": 14,
       "game": "UNT@UTSA",
-      "bet": "Over 54.5",
-      "edge": 6.72,
+      "bet": "Over 56.5",
+      "edge": 4.39,
       "top3": 3,
       "top5": 3,
       "result": null,
@@ -6808,8 +6808,8 @@
       "first_line": 52.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
       "clv_first": null,
-      "pin_close": 53.9,
-      "clv_pin": 1.4,
+      "pin_close": 57.09,
+      "clv_pin": 4.6,
       "gs_flag": false,
       "garbage_share": 0.1553,
       "trend": 3.08,
@@ -6831,8 +6831,8 @@
       "first_line": 61.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
       "clv_first": null,
-      "pin_close": 61.59,
-      "clv_pin": -0.1,
+      "pin_close": 61.06,
+      "clv_pin": 0.4,
       "gs_flag": true,
       "garbage_share": 0.2449,
       "trend": 4.46,
