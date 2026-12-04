@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:10:36.596118+00:00",
+  "generated_at": "2026-12-04T22:22:40.864520+00:00",
   "week": 14,
   "storms": [],
   "games": [
@@ -15,10 +15,27 @@
       "pop": null,
       "storm": null,
       "first_total": 52.5,
-      "total_now": 56.5,
-      "moved": 4.0,
-      "pin_fair": 57.09,
+      "total_now": 57.5,
+      "moved": 5.0,
+      "pin_fair": 57.65,
       "our_pick": "Over 56.5"
+    },
+    {
+      "game": "SDSU@BOIS",
+      "away": "San Diego State",
+      "home": "Boise State",
+      "kickoff": "Fri 12/04 09:00 PM",
+      "risk": "watch",
+      "news_alert": false,
+      "wind": 12.4,
+      "gust": 27.3,
+      "pop": 2,
+      "storm": null,
+      "first_total": 57.5,
+      "total_now": 55.5,
+      "moved": -2.0,
+      "pin_fair": 55.91,
+      "our_pick": null
     }
   ]
 }
