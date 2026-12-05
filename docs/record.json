@@ -1,7 +1,7 @@
 {
   "meta": {
     "season": 2026,
-    "generated_at": "2026-12-04T08:14:47.631270+00:00",
+    "generated_at": "2026-12-05T20:00:19.207754+00:00",
     "weeks": [
       3,
       4,
@@ -26,7 +26,8 @@
       10,
       11,
       12,
-      13
+      13,
+      14
     ],
     "reconstructed_weeks": [
       3
@@ -36,23 +37,23 @@
   },
   "all_bets": {
     "w": 115,
-    "l": 124,
+    "l": 125,
     "push": 0,
-    "n": 239,
-    "pct": 48.1,
-    "units": -19.45,
-    "roi": -8.1,
+    "n": 240,
+    "pct": 47.9,
+    "units": -20.45,
+    "roi": -8.5,
     "se": 3.2
   },
   "published_only": {
     "w": 104,
-    "l": 118,
+    "l": 119,
     "push": 0,
-    "n": 222,
-    "pct": 46.8,
-    "units": -23.45,
-    "roi": -10.6,
-    "se": 3.4
+    "n": 223,
+    "pct": 46.6,
+    "units": -24.45,
+    "roi": -11.0,
+    "se": 3.3
   },
   "top3": {
     "w": 16,
@@ -76,31 +77,31 @@
   },
   "top5": {
     "w": 26,
-    "l": 29,
+    "l": 30,
     "push": 0,
-    "n": 55,
-    "pct": 47.3,
-    "units": -5.36,
-    "roi": -9.7,
+    "n": 56,
+    "pct": 46.4,
+    "units": -6.36,
+    "roi": -11.4,
     "se": 6.7
   },
   "top5_published": {
     "w": 21,
-    "l": 29,
+    "l": 30,
     "push": 0,
-    "n": 50,
-    "pct": 42.0,
-    "units": -9.91,
-    "roi": -19.8,
-    "se": 7.1
+    "n": 51,
+    "pct": 41.2,
+    "units": -10.91,
+    "roi": -21.4,
+    "se": 7.0
   },
   "top5_clv": {
-    "n": 50,
-    "avg": 0.28,
+    "n": 51,
+    "avg": 0.25,
     "beat": 23,
-    "lost": 11,
+    "lost": 12,
     "same": 16,
-    "beat_pct": 46.0
+    "beat_pct": 45.1
   },
   "prediction": {
     "registered": "2026-09-28",
@@ -109,13 +110,13 @@
     "claim": "Model Unders on teams with combined garbage-time share above 0.20 hit under 50%, against a 52.4% break-even.",
     "flagged": {
       "w": 8,
-      "l": 10,
+      "l": 11,
       "push": 0,
-      "n": 18,
-      "pct": 44.4,
-      "units": -2.73,
-      "roi": -15.2,
-      "se": 11.8
+      "n": 19,
+      "pct": 42.1,
+      "units": -3.73,
+      "roi": -19.6,
+      "se": 11.5
     },
     "unflagged": {
       "w": 82,
@@ -153,12 +154,12 @@
     },
     "agrees": {
       "w": 31,
-      "l": 48,
+      "l": 49,
       "push": 0,
-      "n": 79,
-      "pct": 39.2,
-      "units": -19.82,
-      "roi": -25.1,
+      "n": 80,
+      "pct": 38.8,
+      "units": -20.82,
+      "roi": -26.0,
       "se": 5.6
     },
     "none": {
@@ -183,31 +184,31 @@
     },
     "top5_other": {
       "w": 7,
-      "l": 21,
+      "l": 22,
       "push": 0,
-      "n": 28,
-      "pct": 25.0,
-      "units": -14.64,
-      "roi": -52.3,
-      "se": 9.4
+      "n": 29,
+      "pct": 24.1,
+      "units": -15.64,
+      "roi": -53.9,
+      "se": 9.3
     }
   },
   "clv": {
     "posted": {
-      "n": 222,
-      "avg": 0.35,
+      "n": 223,
+      "avg": 0.34,
       "beat": 101,
-      "lost": 56,
+      "lost": 57,
       "same": 65,
-      "beat_pct": 45.5
+      "beat_pct": 45.3
     },
     "first": {
-      "n": 190,
-      "avg": 0.33,
+      "n": 191,
+      "avg": 0.32,
       "beat": 93,
-      "lost": 63,
+      "lost": 64,
       "same": 34,
-      "beat_pct": 48.9
+      "beat_pct": 48.7
     },
     "top3_first": {
       "n": 24,
@@ -218,40 +219,40 @@
       "beat_pct": 45.8
     },
     "pinnacle": {
-      "n": 189,
-      "avg": 0.2,
+      "n": 190,
+      "avg": 0.19,
       "beat": 105,
-      "lost": 81,
+      "lost": 82,
       "same": 3,
-      "beat_pct": 55.6
+      "beat_pct": 55.3
     }
   },
   "early5": {
     "record": {
       "w": 18,
-      "l": 22,
+      "l": 23,
       "push": 0,
-      "n": 40,
-      "pct": 45.0,
-      "units": -5.64,
-      "roi": -14.1,
-      "se": 7.9
+      "n": 41,
+      "pct": 43.9,
+      "units": -6.64,
+      "roi": -16.2,
+      "se": 7.8
     },
     "clv": {
-      "n": 40,
-      "avg": 0.28,
+      "n": 41,
+      "avg": 0.24,
       "beat": 18,
-      "lost": 11,
+      "lost": 12,
       "same": 11,
-      "beat_pct": 45.0
+      "beat_pct": 43.9
     },
     "clv_pin": {
-      "n": 40,
-      "avg": 0.19,
+      "n": 41,
+      "avg": 0.16,
       "beat": 25,
-      "lost": 14,
+      "lost": 15,
       "same": 1,
-      "beat_pct": 62.5
+      "beat_pct": 61.0
     },
     "picks": [
       {
@@ -524,8 +525,8 @@
         "actual_total": null,
         "close_total": null,
         "clv": null,
-        "pin_close": 37.83,
-        "clv_pin": -0.7
+        "pin_close": 39.83,
+        "clv_pin": 1.3
       },
       {
         "week": 14,
@@ -537,8 +538,8 @@
         "actual_total": null,
         "close_total": null,
         "clv": null,
-        "pin_close": 57.09,
-        "clv_pin": 3.6
+        "pin_close": 57.79,
+        "clv_pin": 4.3
       },
       {
         "week": 14,
@@ -550,8 +551,8 @@
         "actual_total": null,
         "close_total": null,
         "clv": null,
-        "pin_close": 43.74,
-        "clv_pin": -0.8
+        "pin_close": 44.2,
+        "clv_pin": -0.3
       },
       {
         "week": 14,
@@ -559,12 +560,12 @@
         "game": "TTU@UTAH",
         "bet": "Under 61.5",
         "posted_at": "2026-11-30T06:41:05.356820+00:00",
-        "result": null,
-        "actual_total": null,
-        "close_total": null,
-        "clv": null,
-        "pin_close": 61.06,
-        "clv_pin": 0.4
+        "result": "LOSS",
+        "actual_total": 67,
+        "close_total": 62.5,
+        "clv": -1.0,
+        "pin_close": 62.5,
+        "clv_pin": -1.0
       },
       {
         "week": 6,
@@ -1246,6 +1247,44 @@
       "units": 3.45,
       "roi": 11.9,
       "se": 9.3
+    },
+    {
+      "week": 14,
+      "published": true,
+      "clv": {
+        "n": 1,
+        "avg": -1.0,
+        "beat": 0,
+        "lost": 1,
+        "same": 0,
+        "beat_pct": 0.0
+      },
+      "top5": {
+        "w": 0,
+        "l": 1,
+        "push": 0,
+        "n": 1,
+        "pct": 0.0,
+        "units": -1.0,
+        "roi": -100.0,
+        "se": 50.0
+      },
+      "clv_first": {
+        "n": 1,
+        "avg": -1.0,
+        "beat": 0,
+        "lost": 1,
+        "same": 0,
+        "beat_pct": 0.0
+      },
+      "w": 0,
+      "l": 1,
+      "push": 0,
+      "n": 1,
+      "pct": 0.0,
+      "units": -1.0,
+      "roi": -100.0,
+      "se": 50.0
     }
   ],
   "picks": [
@@ -6762,8 +6801,8 @@
       "first_line": 38.5,
       "first_seen_at": "2026-12-04T08:14:00.318447+00:00",
       "clv_first": null,
-      "pin_close": 37.83,
-      "clv_pin": -0.7,
+      "pin_close": 39.83,
+      "clv_pin": 1.3,
       "gs_flag": false,
       "garbage_share": 0.1787,
       "trend": -3.71,
@@ -6785,8 +6824,8 @@
       "first_line": 44.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
       "clv_first": null,
-      "pin_close": 43.74,
-      "clv_pin": -0.8,
+      "pin_close": 44.2,
+      "clv_pin": -0.3,
       "gs_flag": false,
       "garbage_share": 0.2723,
       "trend": -0.54,
@@ -6808,8 +6847,8 @@
       "first_line": 52.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
       "clv_first": null,
-      "pin_close": 57.09,
-      "clv_pin": 4.6,
+      "pin_close": 57.79,
+      "clv_pin": 5.3,
       "gs_flag": false,
       "garbage_share": 0.1553,
       "trend": 3.08,
@@ -6822,17 +6861,17 @@
       "edge": -4.07,
       "top3": null,
       "top5": 4,
-      "result": null,
-      "actual_total": null,
-      "score": null,
+      "result": "LOSS",
+      "actual_total": 67,
+      "score": "Texas Tech 33 @ Utah 34",
       "published": true,
-      "close_total": null,
-      "clv": null,
+      "close_total": 62.5,
+      "clv": -1.0,
       "first_line": 61.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
-      "clv_first": null,
-      "pin_close": 61.06,
-      "clv_pin": 0.4,
+      "clv_first": -1.0,
+      "pin_close": 62.5,
+      "clv_pin": -1.0,
       "gs_flag": true,
       "garbage_share": 0.2449,
       "trend": 4.46,

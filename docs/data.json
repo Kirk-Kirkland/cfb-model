@@ -7,7 +7,9 @@
     "games": 10,
     "gs_threshold": 0.2,
     "gs_flagged": 1,
-    "trend_from_week": 7
+    "trend_from_week": 7,
+    "locked": true,
+    "checked_at": "2026-12-05T19:59:13.484226+00:00"
   },
   "games": [
     {
