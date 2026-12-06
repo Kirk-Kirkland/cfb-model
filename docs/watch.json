@@ -1,24 +1,6 @@
 {
-  "generated_at": "2026-12-05T21:41:15.503453+00:00",
+  "generated_at": "2026-12-06T02:55:41.356944+00:00",
   "week": 14,
   "storms": [],
-  "games": [
-    {
-      "game": "UNT@UTSA",
-      "away": "North Texas",
-      "home": "UTSA",
-      "kickoff": "Sat 12/05 09:00 PM",
-      "risk": "news",
-      "news_alert": true,
-      "wind": null,
-      "gust": null,
-      "pop": null,
-      "storm": null,
-      "first_total": 52.5,
-      "total_now": 57.5,
-      "moved": 5.0,
-      "pin_fair": 57.65,
-      "our_pick": "Over 56.5"
-    }
-  ]
+  "games": []
 }
