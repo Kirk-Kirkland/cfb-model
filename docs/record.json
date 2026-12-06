@@ -1,7 +1,7 @@
 {
   "meta": {
     "season": 2026,
-    "generated_at": "2026-12-05T20:00:19.207754+00:00",
+    "generated_at": "2026-12-06T22:45:53.552151+00:00",
     "weeks": [
       3,
       4,
@@ -14,7 +14,8 @@
       11,
       12,
       13,
-      14
+      14,
+      15
     ],
     "published_weeks": [
       4,
@@ -36,26 +37,36 @@
     "reconstruction_warning": "Treat reconstructed weeks as approximate, not as a track record. We tested how far a rebuild drifts by rebuilding week 4, a week we did publish live. The rebuild produced 20 picks going 10-10; the card that actually went out had 17 picks and went 8-9. Five picks appeared that were never bet, two real picks vanished, and eight lines moved by a point. The cause is that the line data available for a past week is not the line the model saw before kickoff. The live-only record above is the number to judge this model on."
   },
   "all_bets": {
-    "w": 115,
+    "w": 118,
     "l": 125,
     "push": 0,
-    "n": 240,
-    "pct": 47.9,
-    "units": -20.45,
-    "roi": -8.5,
+    "n": 243,
+    "pct": 48.6,
+    "units": -17.73,
+    "roi": -7.3,
     "se": 3.2
   },
   "published_only": {
-    "w": 104,
+    "w": 107,
     "l": 119,
     "push": 0,
-    "n": 223,
-    "pct": 46.6,
-    "units": -24.45,
-    "roi": -11.0,
+    "n": 226,
+    "pct": 47.3,
+    "units": -21.73,
+    "roi": -9.6,
     "se": 3.3
   },
   "top3": {
+    "w": 19,
+    "l": 17,
+    "push": 0,
+    "n": 36,
+    "pct": 52.8,
+    "units": 0.27,
+    "roi": 0.8,
+    "se": 8.3
+  },
+  "top3_published": {
     "w": 16,
     "l": 17,
     "push": 0,
@@ -65,43 +76,33 @@
     "roi": -7.4,
     "se": 8.7
   },
-  "top3_published": {
-    "w": 13,
-    "l": 17,
-    "push": 0,
-    "n": 30,
-    "pct": 43.3,
-    "units": -5.18,
-    "roi": -17.3,
-    "se": 9.1
-  },
   "top5": {
-    "w": 26,
+    "w": 29,
     "l": 30,
     "push": 0,
-    "n": 56,
-    "pct": 46.4,
-    "units": -6.36,
-    "roi": -11.4,
-    "se": 6.7
+    "n": 59,
+    "pct": 49.2,
+    "units": -3.64,
+    "roi": -6.2,
+    "se": 6.5
   },
   "top5_published": {
-    "w": 21,
+    "w": 24,
     "l": 30,
     "push": 0,
-    "n": 51,
-    "pct": 41.2,
-    "units": -10.91,
-    "roi": -21.4,
-    "se": 7.0
+    "n": 54,
+    "pct": 44.4,
+    "units": -8.18,
+    "roi": -15.1,
+    "se": 6.8
   },
   "top5_clv": {
-    "n": 51,
-    "avg": 0.25,
-    "beat": 23,
+    "n": 54,
+    "avg": 0.3,
+    "beat": 25,
     "lost": 12,
-    "same": 16,
-    "beat_pct": 45.1
+    "same": 17,
+    "beat_pct": 46.3
   },
   "prediction": {
     "registered": "2026-09-28",
@@ -119,13 +120,13 @@
       "se": 11.5
     },
     "unflagged": {
-      "w": 82,
+      "w": 85,
       "l": 90,
       "push": 0,
-      "n": 172,
-      "pct": 47.7,
-      "units": -15.45,
-      "roi": -9.0,
+      "n": 175,
+      "pct": 48.6,
+      "units": -12.73,
+      "roi": -7.3,
       "se": 3.8
     }
   },
@@ -143,116 +144,116 @@
       "none_n": 299
     },
     "fights": {
-      "w": 15,
+      "w": 16,
       "l": 13,
       "push": 0,
-      "n": 28,
-      "pct": 53.6,
-      "units": 0.64,
-      "roi": 2.3,
-      "se": 9.4
+      "n": 29,
+      "pct": 55.2,
+      "units": 1.55,
+      "roi": 5.3,
+      "se": 9.3
     },
     "agrees": {
-      "w": 31,
+      "w": 32,
       "l": 49,
       "push": 0,
-      "n": 80,
-      "pct": 38.8,
-      "units": -20.82,
-      "roi": -26.0,
+      "n": 81,
+      "pct": 39.5,
+      "units": -19.91,
+      "roi": -24.6,
       "se": 5.6
     },
     "none": {
-      "w": 35,
+      "w": 36,
       "l": 30,
       "push": 0,
-      "n": 65,
-      "pct": 53.8,
-      "units": 1.82,
-      "roi": 2.8,
+      "n": 66,
+      "pct": 54.5,
+      "units": 2.73,
+      "roi": 4.1,
       "se": 6.2
     },
     "top5_fights": {
-      "w": 5,
+      "w": 6,
       "l": 2,
       "push": 0,
-      "n": 7,
-      "pct": 71.4,
-      "units": 2.55,
-      "roi": 36.4,
-      "se": 18.9
+      "n": 8,
+      "pct": 75.0,
+      "units": 3.45,
+      "roi": 43.1,
+      "se": 17.7
     },
     "top5_other": {
-      "w": 7,
+      "w": 9,
       "l": 22,
       "push": 0,
-      "n": 29,
-      "pct": 24.1,
-      "units": -15.64,
-      "roi": -53.9,
-      "se": 9.3
+      "n": 31,
+      "pct": 29.0,
+      "units": -13.82,
+      "roi": -44.6,
+      "se": 9.0
     }
   },
   "clv": {
     "posted": {
-      "n": 223,
-      "avg": 0.34,
-      "beat": 101,
+      "n": 226,
+      "avg": 0.35,
+      "beat": 103,
       "lost": 57,
-      "same": 65,
-      "beat_pct": 45.3
+      "same": 66,
+      "beat_pct": 45.6
     },
     "first": {
-      "n": 191,
-      "avg": 0.32,
-      "beat": 93,
-      "lost": 64,
+      "n": 194,
+      "avg": 0.35,
+      "beat": 95,
+      "lost": 65,
       "same": 34,
-      "beat_pct": 48.7
+      "beat_pct": 49.0
     },
     "top3_first": {
-      "n": 24,
-      "avg": -0.38,
-      "beat": 11,
-      "lost": 12,
+      "n": 27,
+      "avg": -0.11,
+      "beat": 13,
+      "lost": 13,
       "same": 1,
-      "beat_pct": 45.8
+      "beat_pct": 48.1
     },
     "pinnacle": {
-      "n": 190,
-      "avg": 0.19,
-      "beat": 105,
-      "lost": 82,
+      "n": 193,
+      "avg": 0.22,
+      "beat": 107,
+      "lost": 83,
       "same": 3,
-      "beat_pct": 55.3
+      "beat_pct": 55.4
     }
   },
   "early5": {
     "record": {
-      "w": 18,
+      "w": 21,
       "l": 23,
       "push": 0,
-      "n": 41,
-      "pct": 43.9,
-      "units": -6.64,
-      "roi": -16.2,
-      "se": 7.8
+      "n": 44,
+      "pct": 47.7,
+      "units": -3.91,
+      "roi": -8.9,
+      "se": 7.5
     },
     "clv": {
-      "n": 41,
-      "avg": 0.24,
-      "beat": 18,
-      "lost": 12,
+      "n": 44,
+      "avg": 0.34,
+      "beat": 20,
+      "lost": 13,
       "same": 11,
-      "beat_pct": 43.9
+      "beat_pct": 45.5
     },
     "clv_pin": {
-      "n": 41,
-      "avg": 0.16,
-      "beat": 25,
-      "lost": 15,
+      "n": 44,
+      "avg": 0.27,
+      "beat": 27,
+      "lost": 16,
       "same": 1,
-      "beat_pct": 61.0
+      "beat_pct": 61.4
     },
     "picks": [
       {
@@ -521,12 +522,12 @@
         "game": "IU@UCLA",
         "bet": "Over 38.5",
         "posted_at": "2026-11-30T06:41:05.356820+00:00",
-        "result": null,
-        "actual_total": null,
-        "close_total": null,
-        "clv": null,
-        "pin_close": 39.83,
-        "clv_pin": 1.3
+        "result": "WIN",
+        "actual_total": 52,
+        "close_total": 40.5,
+        "clv": 2.0,
+        "pin_close": 40.09,
+        "clv_pin": 1.6
       },
       {
         "week": 14,
@@ -534,12 +535,12 @@
         "game": "UNT@UTSA",
         "bet": "Over 53.5",
         "posted_at": "2026-11-30T06:41:05.356820+00:00",
-        "result": null,
-        "actual_total": null,
-        "close_total": null,
-        "clv": null,
-        "pin_close": 57.79,
-        "clv_pin": 4.3
+        "result": "WIN",
+        "actual_total": 77,
+        "close_total": 57.5,
+        "clv": 4.0,
+        "pin_close": 57.65,
+        "clv_pin": 4.1
       },
       {
         "week": 14,
@@ -547,10 +548,10 @@
         "game": "TEX@UGA",
         "bet": "Over 44.5",
         "posted_at": "2026-11-30T06:41:05.356820+00:00",
-        "result": null,
-        "actual_total": null,
-        "close_total": null,
-        "clv": null,
+        "result": "WIN",
+        "actual_total": 51,
+        "close_total": 43.5,
+        "clv": -1.0,
         "pin_close": 44.2,
         "clv_pin": -0.3
       },
@@ -1252,39 +1253,39 @@
       "week": 14,
       "published": true,
       "clv": {
-        "n": 1,
-        "avg": -1.0,
-        "beat": 0,
+        "n": 4,
+        "avg": 0.5,
+        "beat": 2,
         "lost": 1,
-        "same": 0,
-        "beat_pct": 0.0
+        "same": 1,
+        "beat_pct": 50.0
       },
       "top5": {
-        "w": 0,
+        "w": 3,
         "l": 1,
         "push": 0,
-        "n": 1,
-        "pct": 0.0,
-        "units": -1.0,
-        "roi": -100.0,
-        "se": 50.0
+        "n": 4,
+        "pct": 75.0,
+        "units": 1.73,
+        "roi": 43.2,
+        "se": 25.0
       },
       "clv_first": {
-        "n": 1,
-        "avg": -1.0,
-        "beat": 0,
-        "lost": 1,
+        "n": 4,
+        "avg": 1.25,
+        "beat": 2,
+        "lost": 2,
         "same": 0,
-        "beat_pct": 0.0
+        "beat_pct": 50.0
       },
-      "w": 0,
+      "w": 3,
       "l": 1,
       "push": 0,
-      "n": 1,
-      "pct": 0.0,
-      "units": -1.0,
-      "roi": -100.0,
-      "se": 50.0
+      "n": 4,
+      "pct": 75.0,
+      "units": 1.73,
+      "roi": 43.2,
+      "se": 25.0
     }
   ],
   "picks": [
@@ -6792,17 +6793,17 @@
       "edge": 9.65,
       "top3": 1,
       "top5": 1,
-      "result": null,
-      "actual_total": null,
-      "score": null,
+      "result": "WIN",
+      "actual_total": 52,
+      "score": "UCLA 21 @ Indiana 31",
       "published": true,
-      "close_total": null,
-      "clv": null,
+      "close_total": 40.5,
+      "clv": 2.0,
       "first_line": 38.5,
       "first_seen_at": "2026-12-04T08:14:00.318447+00:00",
-      "clv_first": null,
-      "pin_close": 39.83,
-      "clv_pin": 1.3,
+      "clv_first": 2.0,
+      "pin_close": 40.09,
+      "clv_pin": 1.6,
       "gs_flag": false,
       "garbage_share": 0.1787,
       "trend": -3.71,
@@ -6815,15 +6816,15 @@
       "edge": 7.82,
       "top3": 2,
       "top5": 2,
-      "result": null,
-      "actual_total": null,
-      "score": null,
+      "result": "WIN",
+      "actual_total": 51,
+      "score": "Texas 17 @ Georgia 34",
       "published": true,
-      "close_total": null,
-      "clv": null,
+      "close_total": 43.5,
+      "clv": 0.0,
       "first_line": 44.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
-      "clv_first": null,
+      "clv_first": -1.0,
       "pin_close": 44.2,
       "clv_pin": -0.3,
       "gs_flag": false,
@@ -6838,17 +6839,17 @@
       "edge": 4.39,
       "top3": 3,
       "top5": 3,
-      "result": null,
-      "actual_total": null,
-      "score": null,
+      "result": "WIN",
+      "actual_total": 77,
+      "score": "North Texas 38 @ UTSA 39",
       "published": true,
-      "close_total": null,
-      "clv": null,
+      "close_total": 57.5,
+      "clv": 1.0,
       "first_line": 52.5,
       "first_seen_at": "2026-11-29T22:37:17.927499+00:00",
-      "clv_first": null,
-      "pin_close": 57.79,
-      "clv_pin": 5.3,
+      "clv_first": 5.0,
+      "pin_close": 57.65,
+      "clv_pin": 5.1,
       "gs_flag": false,
       "garbage_share": 0.1553,
       "trend": 3.08,
