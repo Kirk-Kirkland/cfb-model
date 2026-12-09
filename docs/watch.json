@@ -1,6 +1,24 @@
 {
-  "generated_at": "2026-12-06T22:12:54.112520+00:00",
-  "week": 14,
+  "generated_at": "2026-12-09T01:07:23.700458+00:00",
+  "week": 15,
   "storms": [],
-  "games": []
+  "games": [
+    {
+      "game": "NAVY@ARMY",
+      "away": "Navy",
+      "home": "Army",
+      "kickoff": "Sat 12/12 04:00 PM",
+      "risk": "watch",
+      "news_alert": false,
+      "wind": 12.0,
+      "gust": 17.4,
+      "pop": 0,
+      "storm": null,
+      "first_total": 38.5,
+      "total_now": 37.5,
+      "moved": -1.0,
+      "pin_fair": 37.56,
+      "our_pick": null
+    }
+  ]
 }
