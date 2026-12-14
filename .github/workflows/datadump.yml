@@ -1,0 +1,25 @@
+name: Raw data pull
+
+# One-off: pulls raw CFBD data for research and uploads it as a workflow
+# artifact (kept 7 days). Nothing is committed to the repo.
+on:
+  workflow_dispatch:
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Pull
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: python web/datadump.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-cfbd
+          path: out/
+          retention-days: 7
