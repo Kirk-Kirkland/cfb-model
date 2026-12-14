@@ -37,6 +37,28 @@ D_IN = dict(
 # Break-even at -110 is 52.4%.
 EST_HIT_RATE = 0.53
 
+# Paper mode, adopted 2026-12-14 after the 2026 post-mortem (see PAPER2027.md).
+# Over 618 FBS games in 2026 the model's totals missed by 12.8 points against
+# the DraftKings line's 12.3, and its disagreement with the line did not
+# predict results. Until the 2027 paper test says otherwise, every card is a
+# paper card: graded the same way, labeled on the site, and not a betting card.
+PAPER_MODE = True
+
+# Level correction (2026-12-14). The model's average total ran 1.2 points high
+# over the 2026 season and drifted up as the year went on (+0.4 in week 4 to
+# about +2.5 by weeks 12-13) while market totals drifted down. This measures
+# the model's own miss on games already played this season, from its saved
+# cards and final scores only (no market input), and subtracts it, shrunk
+# toward zero early in the year: weight n / (n + LEVEL_SHRINK).
+LEVEL_SHRINK = 300
+
+
+def season_for_today():
+    """College football season for today's date: the year the season started.
+    January bowl and playoff games belong to the previous season."""
+    t = datetime.date.today()
+    return t.year if t.month >= 6 else t.year - 1
+
 
 def confidence_for(edge):
     return EST_HIT_RATE if abs(edge) >= 4 else None
@@ -129,7 +151,47 @@ def et(z):
     return d.strftime('%a %m/%d %I:%M %p')
 
 
-def build_games(D, games_wk, injuries):
+def level_bias(D, season, week, history_dir):
+    """Mean of (actual total - model's adjusted total) over FBS games already
+    played this season, read from the saved weekly cards. Returns
+    (correction, n): the correction to ADD to this week's model totals, shrunk
+    by n / (n + LEVEL_SHRINK), and how many games it rests on."""
+    pts = {}
+    for g in D['games'].get(season, []):
+        if g.get('homePoints') is not None and g.get('awayPoints') is not None:
+            pts[str(g['id'])] = g['homePoints'] + g['awayPoints']
+    misses = []
+    for wk in range(1, week):
+        p = os.path.join(history_dir, f'{season}_wk{wk}.json')
+        if not os.path.exists(p):
+            continue
+        try:
+            card = json.load(open(p))
+        except Exception:
+            continue
+        for g in card.get('games', []):
+            if g.get('fcs') or g.get('model_total') is None:
+                continue
+            actual = pts.get(str(g['game_id']))
+            if actual is None:
+                continue
+            if g.get('model_total_raw_adj') is not None:
+                # Cards from 2026-12-14 on store the adjusted total before
+                # this correction, so the correction never feeds on itself.
+                mt = g['model_total_raw_adj']
+            else:
+                # Older cards: rebuild the adjusted total the way it was built then.
+                w = g.get('wind')
+                wx = -max(0, (w or 0) - D_IN['wind_thresh']) * D_IN['wind_pen'] if w is not None else 0.0
+                mt = g['model_total'] + (g.get('blowout_adj') or 0) + (g.get('option_adj') or 0) + wx
+            misses.append(actual - mt)
+    n = len(misses)
+    if not n:
+        return 0.0, 0
+    return (sum(misses) / n) * n / (n + LEVEL_SHRINK), n
+
+
+def build_games(D, games_wk, injuries, level=0.0):
     lines = {l['id']: l for l in D['lines']}
     espn_ab = {}
     # ESPN's DraftKings line, keyed by game id. Preferred over the CFBD feed
@@ -244,10 +306,15 @@ def build_games(D, games_wk, injuries):
         temp = w[3] if w else None
         venue = w[0] if w else 'n/a'
         weather_adj = -max(0, (wind or 0) - WTH) * WPEN if wind is not None else 0.0
-        blowout_adj = BLOW * abs(dk_spread) if dk_spread is not None else 0.0
+        # Blowout term from the MODEL's own margin, not the DraftKings spread
+        # (changed 2026-12-14). With the market spread in it, part of every
+        # total edge came from the market itself, which muddies any test of
+        # whether the model knows something the market does not.
+        blowout_adj = BLOW * abs(model_margin)
         option_adj = OPTA if (g['homeTeam'] in OPT_TEAMS or g['awayTeam'] in OPT_TEAMS) else 0.0
         epa_total = round(x['pt'], 2)
-        adj_total = epa_total + blowout_adj + option_adj + weather_adj
+        raw_adj_total = epa_total + blowout_adj + option_adj + weather_adj
+        adj_total = raw_adj_total + level
 
         total_edge = total_pick = total_prob = total_tier = final_total = over_prob = None
         if dk_total is not None:
@@ -312,6 +379,8 @@ def build_games(D, games_wk, injuries):
             edge=round(edge, 2) if edge is not None else None, agree=agree,
             side_pick=side_pick, side_prob=round(side_prob, 4) if side_prob is not None else None, side_tier=side_tier,
             model_total=epa_total, blowout_adj=round(blowout_adj, 2), option_adj=option_adj,
+            weather_adj=round(weather_adj, 2), level_adj=round(level, 2),
+            model_total_raw_adj=round(raw_adj_total, 2), model_total_adj=round(adj_total, 2),
             total_edge=round(total_edge, 2) if total_edge is not None else None,
             total_pick=total_pick, total_prob=round(total_prob, 4) if total_prob is not None else None, total_tier=total_tier,
             home_ml=home_ml, away_ml=away_ml, ml_edge=round(ml_edge, 4) if ml_edge is not None else None,
@@ -453,7 +522,7 @@ def trend_read(side, trend, t=2.0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--season', type=int, default=2026)
+    ap.add_argument('--season', type=int, default=season_for_today())
     ap.add_argument('--week', type=int, default=None)
     ap.add_argument('--injuries', default=None)
     ap.add_argument('--early', action='store_true', help='freeze the Early 5 now even if not Monday')
@@ -470,7 +539,9 @@ def main():
     proj, cur = E.player_proj(D, a.season, week, games_wk)
     qbv = E.qb_values(D, a.season, cur, ratings)
 
-    games, sel = build_games(D, games_wk, injuries)
+    level, level_n = level_bias(D, a.season, week, a.history_dir)
+    print(f'  level correction: {level:+.2f} pts from {level_n} played games', file=sys.stderr)
+    games, sel = build_games(D, games_wk, injuries, level)
     best_bets, top3 = build_best_bets(sel)
 
     # Dated prediction, not a live filter. See PREDICTION.md. Games are flagged
@@ -566,7 +637,12 @@ def main():
     payload = dict(
         meta=dict(season=a.season, week=week, generated_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                    cfbd_calls=E.CALLS[0], games=len(games),
-                   gs_threshold=GS_THRESHOLD, gs_flagged=flagged, trend_from_week=7),
+                   gs_threshold=GS_THRESHOLD, gs_flagged=flagged, trend_from_week=7,
+                   paper=PAPER_MODE, level_adj=round(level, 2), level_n=level_n,
+                   # From 2027 the official card is the Monday freeze in
+                   # data/early: the card that gets posted is the card that
+                   # gets graded. Later runs refresh lines and weather only.
+                   official='early5' if a.season >= 2027 else 'top5'),
         games=games, best_bets=best_bets, top3=top3, ratings=rat, qb_values=qb_vals,
     )
 

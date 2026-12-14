@@ -88,6 +88,7 @@ function renderEarly5() {
 function render() {
   const m = DATA.meta;
   document.getElementById('meta').textContent =
+    (m.paper ? 'PAPER TEST: not a betting card · ' : '') +
     `${m.season} · Week ${m.week} · ${m.games} games · Last updated: ${new Date(m.generated_at).toLocaleString()}`;
   renderTop3();
   renderBestBets();
@@ -245,9 +246,18 @@ function clvStat(label, c) {
 
 function renderRecord() {
   const r = RECORD, all = r.all_bets, live = r.published_only, t3 = r.top3;
-  const t5 = r.top5_published || {n: 0}, c5 = r.top5_clv || {n: 0};
+  const early = r.meta.official === 'early5';
+  const t5 = early ? ((r.early5 && r.early5.record) || {n: 0}) : (r.top5_published || {n: 0});
+  const c5 = early ? ((r.early5 && r.early5.clv) || {n: 0}) : (r.top5_clv || {n: 0});
+  const sc = r.scorecard || {n: 0};
+  const scStat = sc.slope != null
+    ? stat('Model vs line, all games', `slope ${sc.slope > 0 ? '+' : ''}${sc.slope}`,
+           `miss ${sc.mae_model} vs line ${sc.mae_line} &middot; ${sc.n} games`,
+           sc.slope > 0 && sc.mae_model <= sc.mae_line ? 'good' : 'bad')
+    : '';
   document.getElementById('recordSummary').innerHTML =
-    stat('Top 5 (official record)', t5.n ? `${t5.w}-${t5.l}` : '&mdash;',
+    scStat +
+    stat(early ? 'Monday 5 (official record)' : 'Top 5 (official record)', t5.n ? `${t5.w}-${t5.l}` : '&mdash;',
          t5.n ? `${t5.pct}% &middot; ${t5.units > 0 ? '+' : ''}${t5.units.toFixed(2)} units` + (c5.n ? ` &middot; CLV ${c5.avg > 0 ? '+' : ''}${c5.avg}` : '') : '',
          recCls(t5)) +
     stat('All qualifying totals', `${all.w}-${all.l}`,
@@ -270,12 +280,18 @@ function renderRecord() {
 
   const n = all.n, lo = (all.pct - all.se).toFixed(1), hi = (all.pct + all.se).toFixed(1);
   document.getElementById('recordCaveat').innerHTML =
-    `<strong>The official record is the Top 5</strong>: the five largest edges on each week's card as posted. It became the headline on Oct 10, 2026. ` +
-    `Weeks before that are shown under the same rule, but that rule was chosen after seeing those weeks, so judge it on what happens from week 7 on. ` +
-    `Every other bet is still graded below.<br><br>` +
+    (r.meta.paper
+      ? `<strong>Paper test season.</strong> After 2026 the model's totals were less accurate than the line, so nothing here is a bet. ` +
+        `The test that decides whether it ever is: the all-games slope above must be positive and the model's miss no worse than the line's. See PAPER2027.md.<br><br>`
+      : '') +
+    (early
+      ? `<strong>The official record is the Monday 5</strong>: the five largest edges frozen on Monday and graded exactly as posted. Later runs refresh lines and weather but never change it.<br><br>`
+      : `<strong>The official record is the Top 5</strong>: the five largest edges on each week's card as posted. It became the headline on Oct 10, 2026. ` +
+        `Weeks before that are shown under the same rule, but that rule was chosen after seeing those weeks, so judge it on what happens from week 7 on. ` +
+        `Every other bet is still graded below.<br><br>`) +
     `Read this honestly. ${n} graded bets is a small sample. One standard error puts the true hit rate somewhere around ` +
     `${lo}% to ${hi}%, which straddles the ${r.meta.break_even_pct}% break-even, so this record does not yet prove an edge either way. ` +
-    `The walk-forward backtest says ~53%. Judge the model on that number, not on a hot or cold month. ` +
+    `The 2023-25 backtest said ~53%, but its coefficients were fit on those same seasons, and 2026 live went 47.3% on the full card. ` +
     (r.meta.reconstructed_weeks.length
       ? `<br><br><strong>Week${r.meta.reconstructed_weeks.length > 1 ? 's' : ''} ${r.meta.reconstructed_weeks.join(', ')} ` +
         `${r.meta.reconstructed_weeks.length > 1 ? 'were' : 'was'} rebuilt after the fact</strong>, before this site existed. ` +

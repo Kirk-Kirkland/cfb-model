@@ -1,7 +1,7 @@
 {
   "meta": {
     "season": 2026,
-    "generated_at": "2026-12-14T12:51:06.575821+00:00",
+    "generated_at": "2026-12-14T14:47:50.724394+00:00",
     "weeks": [
       3,
       4,
@@ -34,7 +34,18 @@
       3
     ],
     "break_even_pct": 52.4,
-    "reconstruction_warning": "Treat reconstructed weeks as approximate, not as a track record. We tested how far a rebuild drifts by rebuilding week 4, a week we did publish live. The rebuild produced 20 picks going 10-10; the card that actually went out had 17 picks and went 8-9. Five picks appeared that were never bet, two real picks vanished, and eight lines moved by a point. The cause is that the line data available for a past week is not the line the model saw before kickoff. The live-only record above is the number to judge this model on."
+    "reconstruction_warning": "Treat reconstructed weeks as approximate, not as a track record. We tested how far a rebuild drifts by rebuilding week 4, a week we did publish live. The rebuild produced 20 picks going 10-10; the card that actually went out had 17 picks and went 8-9. Five picks appeared that were never bet, two real picks vanished, and eight lines moved by a point. The cause is that the line data available for a past week is not the line the model saw before kickoff. The live-only record above is the number to judge this model on.",
+    "official": "top5",
+    "paper": false
+  },
+  "scorecard": {
+    "n": 618,
+    "mae_model": 12.84,
+    "mae_line": 12.26,
+    "mean_model_minus_line": 1.63,
+    "mean_actual_minus_line": 0.43,
+    "slope": -0.211,
+    "slope_se": 0.157
   },
   "all_bets": {
     "w": 118,

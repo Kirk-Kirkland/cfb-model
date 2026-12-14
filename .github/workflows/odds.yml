@@ -35,7 +35,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
-        run: python web/odds.py snapshot --season 2026
+        run: python web/odds.py snapshot
       - name: Commit
         run: |
           git config user.name "cfb-model-bot"
