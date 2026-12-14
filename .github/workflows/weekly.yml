@@ -58,10 +58,18 @@ jobs:
         # Runs after publish so the week that just finished gets its results.
         run: python web/record.py
 
+      - name: CFP bracket
+        # Market-first bracket odds (web/cfp.py). Skips itself when there is
+        # no bracket file for the season. Never blocks the rest of the run.
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python web/cfp.py
+
       - name: Commit and push
         run: |
           git config user.name "cfb-model-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data.json docs/record.json data/history data/odds data/early
+          git add docs/data.json docs/record.json docs/cfp.json data/history data/odds data/early data/cfp
           git diff --staged --quiet || git commit -m "Publish picks: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push

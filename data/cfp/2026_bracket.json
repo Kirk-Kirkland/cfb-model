@@ -1,0 +1,26 @@
+{
+  "season": 2026,
+  "note": "Set by the CFP committee on 2026-12-06. No reseeding. Round 1 is on the higher seed's campus; everything after is neutral.",
+  "seeds": {
+    "1": "Georgia", "2": "Utah", "3": "Notre Dame", "4": "Wake Forest",
+    "5": "Texas", "6": "Tennessee", "7": "Miami", "8": "BYU",
+    "9": "Indiana", "10": "Texas Tech", "11": "Iowa", "12": "Boise State"
+  },
+  "first_round": [
+    {"slot": "R1A", "home": 8, "away": 9},
+    {"slot": "R1B", "home": 5, "away": 12},
+    {"slot": "R1C", "home": 6, "away": 11},
+    {"slot": "R1D", "home": 7, "away": 10}
+  ],
+  "quarterfinals": [
+    {"slot": "QF1", "bowl": "Peach", "bye": 1, "vs": "R1A"},
+    {"slot": "QF2", "bowl": "Rose", "bye": 4, "vs": "R1B"},
+    {"slot": "QF3", "bowl": "Cotton", "bye": 3, "vs": "R1C"},
+    {"slot": "QF4", "bowl": "Fiesta", "bye": 2, "vs": "R1D"}
+  ],
+  "semifinals": [
+    {"slot": "SF1", "a": "QF1", "b": "QF2"},
+    {"slot": "SF2", "a": "QF3", "b": "QF4"}
+  ],
+  "final": {"slot": "NC", "a": "SF1", "b": "SF2"}
+}
