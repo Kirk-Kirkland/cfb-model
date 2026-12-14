@@ -158,3 +158,20 @@ MTSU/KU.
 **Fix.** When the week is locked, the site now shows the locked card (with
 `meta.locked = true`). Week 5's site data was restored to the published card.
 No picks or results changed.
+
+---
+
+## 2026-12-14: season post-mortem, posted card vs graded card
+
+**What happened.** The Monday Early 5 (the card that got posted) and the official
+Top 5 (rebuilt by the Thursday run) were not always the same picks. Week 12: the
+posted five went 3-2, the graded five went 1-4. Across the season the Early 5
+went 21-23 and the graded Top 5 went 24-30.
+
+**Fix.** From 2027 the Monday freeze is the official record. 2026 stays graded
+under the rule it was published with; the rule is not changed after the fact.
+
+**Bigger finding.** On all 618 FBS games the model's totals missed by 12.84
+points against the line's 12.26, and its disagreements with the line did not
+predict results (slope -0.21). 2027 is a paper season with a registered pass/fail
+test. See PAPER2027.md.

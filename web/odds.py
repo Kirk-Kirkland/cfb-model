@@ -197,7 +197,8 @@ def near_close(snaps, game_id, kickoff_iso):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['snapshot'])
-    ap.add_argument('--season', type=int, default=datetime.date.today().year)
+    _t = datetime.date.today()
+    ap.add_argument('--season', type=int, default=_t.year if _t.month >= 6 else _t.year - 1)
     a = ap.parse_args()
     # Use the current card for the week and its games; no CFBD calls needed.
     card = json.load(open(os.path.join(ROOT, 'docs', 'data.json')))

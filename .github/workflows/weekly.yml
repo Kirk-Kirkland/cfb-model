@@ -44,17 +44,19 @@ jobs:
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        # Season comes from the date (Jan games belong to the prior season),
+        # so nothing here needs editing when a new season starts.
         run: |
           if [ -n "${{ github.event.inputs.week }}" ]; then
-            python web/publish.py --season 2026 --week "${{ github.event.inputs.week }}" --injuries data/injuries.json
+            python web/publish.py --week "${{ github.event.inputs.week }}" --injuries data/injuries.json
           else
-            python web/publish.py --season 2026 --injuries data/injuries.json
+            python web/publish.py --injuries data/injuries.json
           fi
 
       - name: Grade the track record
         # Regrades every card this site has published against final scores.
         # Runs after publish so the week that just finished gets its results.
-        run: python web/record.py --season 2026
+        run: python web/record.py
 
       - name: Commit and push
         run: |

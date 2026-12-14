@@ -124,6 +124,53 @@ def grade_card(card, finals, published, snaps=()):
     return out
 
 
+def card_rows(card, finals):
+    """Every FBS game on a card with a line and a final: (model adjusted total,
+    line on the card, actual total). Feeds the all-games scorecard."""
+    out = []
+    for g in card.get('games', []):
+        if g.get('fcs') or g.get('dk_total') is None or g.get('model_total') is None:
+            continue
+        f = finals.get(str(g['game_id']))
+        if not f:
+            continue
+        if g.get('model_total_adj') is not None:
+            mt = g['model_total_adj']
+        else:
+            w = g.get('wind')
+            wx = -max(0, (w or 0) - 12) * 0.3 if w is not None else 0.0
+            mt = g['model_total'] + (g.get('blowout_adj') or 0) + (g.get('option_adj') or 0) + wx
+        out.append((mt, g['dk_total'], f['total']))
+    return out
+
+
+def scorecard(rows):
+    """The test that matters in the 2027 paper season (see PAPER2027.md).
+
+    mae_model / mae_line: average miss of the model's total and of the line.
+    slope: regression of (actual - line) on (model - line). Positive means the
+    model's disagreements with the line point the right way; zero or negative
+    means they do not. This uses every game, not just picks, so it settles far
+    faster than a win-loss record."""
+    n = len(rows)
+    if n < 20:
+        return dict(n=n)
+    x = [m - l for m, l, a in rows]
+    y = [a - l for m, l, a in rows]
+    mx, my = sum(x) / n, sum(y) / n
+    sxx = sum((v - mx) ** 2 for v in x)
+    slope = sum((u - mx) * (v - my) for u, v in zip(x, y)) / sxx if sxx else None
+    resid = [v - (my + slope * (u - mx)) for u, v in zip(x, y)] if slope is not None else []
+    se = ((sum(r * r for r in resid) / (n - 2)) / sxx) ** 0.5 if resid and sxx else None
+    return dict(n=n,
+                mae_model=round(sum(abs(a - m) for m, l, a in rows) / n, 2),
+                mae_line=round(sum(abs(a - l) for m, l, a in rows) / n, 2),
+                mean_model_minus_line=round(mx, 2),
+                mean_actual_minus_line=round(my, 2),
+                slope=round(slope, 3) if slope is not None else None,
+                slope_se=round(se, 3) if se is not None else None)
+
+
 def tally(picks):
     w = sum(1 for p in picks if p['result'] == 'WIN')
     l = sum(1 for p in picks if p['result'] == 'LOSS')
@@ -150,7 +197,8 @@ def clv_tally(picks, key):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--season', type=int, default=datetime.date.today().year)
+    _t = datetime.date.today()
+    ap.add_argument('--season', type=int, default=_t.year if _t.month >= 6 else _t.year - 1)
     ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'record.json'))
     a = ap.parse_args()
 
@@ -165,6 +213,7 @@ def main():
 
     seen = set()
     picks = []
+    rows = []
     warn = ''
     for card, pub, name in sorted(cards, key=lambda c: (c[0]['meta']['week'], not c[1])):
         wk = card['meta']['week']
@@ -177,6 +226,8 @@ def main():
         finals = espn_finals(a.season, wk)
         got = grade_card(card, finals, pub, O.load_snapshots(a.season, wk) if pub else ())
         picks += got
+        if pub:
+            rows += card_rows(card, finals)
         print(f'  week {wk} ({"published" if pub else "reconstructed"}): {len(got)} picks, '
               f'{sum(1 for p in got if p["result"])} graded')
 
@@ -213,12 +264,21 @@ def main():
 
     graded = [p for p in picks if p['result']]
     live = [p for p in graded if p['published']]
+    # From 2027 the official record is the Monday card exactly as posted
+    # (data/early). In 2026 the official Top 5 was rebuilt by later runs, so
+    # the five that got posted and the five that got graded could differ
+    # (week 12: posted five 3-2, graded five 1-4). 2026 stays graded under its
+    # own rule; the rule is not changed after the fact.
+    official = 'early5' if a.season >= 2027 else 'top5'
     out = dict(
         meta=dict(season=a.season, generated_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   weeks=sorted(seen),
                   published_weeks=sorted({p['week'] for p in graded if p['published']}),
                   reconstructed_weeks=sorted({p['week'] for p in graded if not p['published']}),
-                  break_even_pct=52.4, reconstruction_warning=warn),
+                  break_even_pct=52.4, reconstruction_warning=warn,
+                  official=official, paper=a.season >= 2027),
+        # Model vs line on every FBS game with a final, not just picks.
+        scorecard=scorecard(rows),
         all_bets=tally(graded),
         published_only=tally(live),
         top3=tally([p for p in graded if p['top3']]),
@@ -289,6 +349,10 @@ def main():
     c = out['clv']['first']
     if c['n']:
         print(f"CLV vs first line     : avg {c['avg']:+} pts, beat the close {c['beat']}-{c['lost']}-{c['same']} ({c['beat_pct']}%)")
+    s = out['scorecard']
+    if s.get('slope') is not None:
+        print(f"all games ({s['n']})      : model miss {s['mae_model']} vs line {s['mae_line']}, "
+              f"slope {s['slope']:+} (se {s['slope_se']})")
     e = out['early5']['record']
     if early:
         print(f"early 5               : {e['w']}-{e['l']} on {len(early)} posted picks")
