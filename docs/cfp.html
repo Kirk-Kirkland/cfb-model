@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFP Bracket | Vegas Gonzo Picks</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  #chalk td:first-child { white-space: normal; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .pick { font-weight: 700; }
+  .note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .bar { display: inline-block; height: 8px; background: var(--accent); border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+  .ok { color: var(--good); font-weight: 700; } .no { color: var(--bad); font-weight: 700; }
+  a.back { color: var(--accent); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>CFP Bracket</h1>
+    <div id="meta" class="meta"></div>
+  </div>
+</header>
+<main>
+  <p><a class="back" href="index.html">&larr; Back to picks</a></p>
+  <p class="note" id="how"></p>
+
+  <h2>Odds to reach each round</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Seed</th><th>Team</th><th>Champ</th><th>Final</th><th>Semis</th><th>Quarters</th><th>Futures</th><th>Model rtg (paper)</th></tr></thead>
+    <tbody id="odds"></tbody>
+  </table></div>
+
+  <h2>Most likely bracket</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Game</th><th>Pick</th><th>Win %</th><th>Model pick (paper)</th><th>Based on</th><th>Result</th></tr></thead>
+    <tbody id="chalk"></tbody>
+  </table></div>
+
+  <div id="grade"></div>
+</main>
+<script>
+const pct = (x, d = 0) => x == null ? '&mdash;' : (x * 100).toFixed(d) + '%';
+fetch('cfp.json?' + Date.now()).then(r => r.json()).then(D => {
+  const m = D.meta;
+  document.getElementById('meta').textContent =
+    `PAPER: not a betting card · ${m.season} · updated ${new Date(m.generated_at).toLocaleString()}`;
+  document.getElementById('how').innerHTML =
+    `Built from market prices, not the model. Team ratings come from ${m.fit_games} DraftKings spreads this season ` +
+    `plus ${m.current_lines} current bowl and playoff lines, ` +
+    (m.futures_source ? `calibrated to the title-odds market (${m.futures_source}). ` : `<strong>not yet calibrated to the title-odds market (${m.futures_note})</strong>. `) +
+    `Games with a posted line use that line; finished games use the result. ` +
+    `The model's own ratings are shown on paper only: in 2026 they picked winners slightly worse than the market favorite.`;
+  const top = Math.max(...D.odds.map(o => o.Champ));
+  document.getElementById('odds').innerHTML = D.odds.map(o => `
+    <tr><td>${o.seed}</td><td>${o.team}</td><td><span class="bar" style="width:${Math.round(40 * o.Champ / top)}px"></span>${pct(o.Champ, 1)}</td>
+    <td>${pct(o.NC)}</td><td>${pct(o.SF)}</td><td>${o.seed <= 4 ? 'bye' : pct(o.QF)}</td>
+    <td>${pct(o.futures, 1)}</td><td>${o.model_rating > 0 ? '+' : ''}${o.model_rating}</td></tr>`).join('');
+  document.getElementById('chalk').innerHTML = D.chalk.map(p => {
+    const pw = p.pick === p.team1 ? p.p_team1 : 1 - p.p_team1;
+    const src = {line: 'posted line', ratings: 'market ratings', final: 'final'}[p.source] || p.source;
+    const res = p.result ? (p.result === p.pick ? `<span class="ok">${p.result}</span>` : `<span class="no">${p.result}</span>`) : '';
+    const rnd = p.round.replace('First round', 'R1').replace('Quarterfinal ', 'QF ').replace('Semifinal', 'Semi').replace('Championship', 'Title');
+    return `<tr><td><span class="muted-cell">${rnd}</span><br>${p.team1} vs ${p.team2}</td><td class="pick">${p.pick}</td>
+      <td>${pct(pw)}</td><td>${p.model_pick}</td><td>${src}</td><td>${res}</td></tr>`;
+  }).join('');
+  const g = D.frozen_grade;
+  if (g && g.games) {
+    document.getElementById('grade').innerHTML =
+      `<h2>Pre-tournament prediction, graded</h2><p class="note">Market picks ${g.market_right}-${g.games - g.market_right}, ` +
+      `model picks (paper) ${g.model_right}-${g.games - g.model_right}, average log loss ${g.avg_log_loss}.</p>`;
+  }
+});
+</script>
+</body>
+</html>

@@ -55,6 +55,18 @@ against. The sharp read is informational: it never adds or removes a bet.
 Budget: 2 credits a pull, about 25 pulls a week, so ~215 of the free plan's
 500 monthly credits. Without the secret all of this is skipped.
 
+## CFP bracket
+
+`web/cfp.py` builds playoff odds from market prices, not the model: team
+ratings fit to the season's DraftKings spreads plus current bowl and CFP lines
+(ESPN), calibrated to the title-odds market (The Odds API outrights, power
+de-vigged), with posted game lines and final scores used directly where they
+exist. The model's own ratings are shown beside it on paper only. It runs in
+the weekly workflow, writes `docs/cfp.json` (shown at `cfp.html`), and keeps
+the last pre-kickoff run as `data/cfp/<season>_frozen.json`, which is graded.
+Each season needs a `data/cfp/<season>_bracket.json` with the seeds. Futures
+cost 2 Odds API credits per run.
+
 ## Injuries (optional)
 
 `data/injuries.json` is an optional list the model adds as a manual margin
