@@ -1,12 +1,12 @@
 {
   "meta": {
     "season": 2026,
-    "generated_at": "2026-12-24T19:20:06.006228+00:00",
+    "generated_at": "2026-12-26T17:28:14.491264+00:00",
     "sd": 15.15,
     "hfa_market": 2.85,
     "ratings_through_week": 15,
     "fit_games": 617,
-    "current_lines": 26,
+    "current_lines": 24,
     "futures_source": null,
     "futures_note": "futures cover only 8 of 12 teams",
     "finals_used": 4,
@@ -22,10 +22,10 @@
       "model_rating": 10.8,
       "QF": 1.0,
       "SF": 0.876,
-      "NC": 0.6119,
-      "Champ": 0.3567,
+      "NC": 0.612,
+      "Champ": 0.3578,
       "futures": null,
-      "champ_spreads_only": 0.3567
+      "champ_spreads_only": 0.3578
     },
     {
       "team": "Notre Dame",
@@ -35,10 +35,10 @@
       "model_rating": 16.1,
       "QF": 1.0,
       "SF": 0.7454,
-      "NC": 0.4705,
-      "Champ": 0.2722,
+      "NC": 0.47,
+      "Champ": 0.2709,
       "futures": null,
-      "champ_spreads_only": 0.2722
+      "champ_spreads_only": 0.2709
     },
     {
       "team": "Miami",
@@ -48,10 +48,10 @@
       "model_rating": 12.5,
       "QF": 1.0,
       "SF": 0.5394,
-      "NC": 0.259,
-      "Champ": 0.1263,
+      "NC": 0.2593,
+      "Champ": 0.1259,
       "futures": null,
-      "champ_spreads_only": 0.1263
+      "champ_spreads_only": 0.1259
     },
     {
       "team": "Texas",
@@ -62,9 +62,9 @@
       "QF": 1.0,
       "SF": 0.5785,
       "NC": 0.2082,
-      "Champ": 0.0842,
+      "Champ": 0.0845,
       "futures": null,
-      "champ_spreads_only": 0.0842
+      "champ_spreads_only": 0.0845
     },
     {
       "team": "Utah",
@@ -74,10 +74,10 @@
       "model_rating": 7.6,
       "QF": 1.0,
       "SF": 0.4606,
-      "NC": 0.1841,
-      "Champ": 0.0747,
+      "NC": 0.185,
+      "Champ": 0.075,
       "futures": null,
-      "champ_spreads_only": 0.0747
+      "champ_spreads_only": 0.075
     },
     {
       "team": "Wake Forest",
@@ -87,23 +87,23 @@
       "model_rating": 7.3,
       "QF": 1.0,
       "SF": 0.4215,
-      "NC": 0.1318,
-      "Champ": 0.0467,
+      "NC": 0.1317,
+      "Champ": 0.0469,
       "futures": null,
-      "champ_spreads_only": 0.0467
+      "champ_spreads_only": 0.0469
     },
     {
       "team": "Iowa",
       "seed": 11,
-      "rating": 3.0,
-      "spread_rating": 3.0,
+      "rating": 2.9,
+      "spread_rating": 2.9,
       "model_rating": 2.9,
       "QF": 1.0,
       "SF": 0.2546,
-      "NC": 0.0863,
-      "Champ": 0.0258,
+      "NC": 0.0858,
+      "Champ": 0.0254,
       "futures": null,
-      "champ_spreads_only": 0.0258
+      "champ_spreads_only": 0.0254
     },
     {
       "team": "BYU",
@@ -147,8 +147,8 @@
     {
       "team": "Texas Tech",
       "seed": 10,
-      "rating": 5.8,
-      "spread_rating": 5.8,
+      "rating": 5.9,
+      "spread_rating": 5.9,
       "model_rating": 6.5,
       "QF": 0.0,
       "SF": 0.0,
@@ -160,8 +160,8 @@
     {
       "team": "Boise State",
       "seed": 12,
-      "rating": 9.5,
-      "spread_rating": 9.5,
+      "rating": 9.6,
+      "spread_rating": 9.6,
       "model_rating": 9.9,
       "QF": 0.0,
       "SF": 0.0,
@@ -328,9 +328,9 @@
       "team1": "Georgia",
       "team2": "Notre Dame",
       "neutral": true,
-      "p_team1": 0.503,
+      "p_team1": 0.505,
       "source": "ratings",
-      "market_line_team1": 0.1,
+      "market_line_team1": 0.2,
       "pick": "Georgia",
       "model_line_team1": -5.3,
       "model_pick": "Notre Dame",
